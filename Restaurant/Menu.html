@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Restaurant Menu</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Georgia", serif;
+        scroll-behavior: smooth;
+    }
+    title{
+        font-size: 48px;
+        margin-bottom: 30px;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        background: rgba(255, 0, 0, 0.6);
+        padding: 15px 40px;
+        border-radius: 10px;
+        text-align: center;
+
+    }
+
+    section {
+        height: 100vh;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background-size: cover;
+        background-position: center;
+        text-align: center;
+        padding: 40px;
+    }
+
+    h1 {
+        font-size: 48px;
+        margin-bottom: 30px;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        background: rgba(0,0,0,0.6);
+        padding: 15px 40px;
+        border-radius: 10px;
+    }
+    h2{font-size: 48px;
+        margin-bottom: 30px;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        background: rgba(213, 104, 104, 0.6);
+        padding: 15px 40px;
+        border-radius: 10px;
+        background-color: aqua;
+    }
+
+    .menu-items {
+        background: rgba(0,0,0,0.65);
+        padding: 30px;
+        border-radius: 10px;
+        width: 80%;
+        max-width: 600px;
+    }
+
+.menu-items p {
+    display: grid;
+    grid-template-columns: 1fr 100px 120px;
+    align-items: center;
+    font-size: 20px;
+    border-bottom: 1px dashed #aaa;
+    padding: 8px 0;
+    margin: 0;
+}
+
+    .controls button {
+    padding: 5px 10px;
+    margin: 0 5px;
+    cursor: pointer;
+}
+
+#cart button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: orange;
+    border: none;
+    cursor: pointer;
+}
+
+.menu-items p:last-child {
+    border-bottom: none;
+}
+
+/* Background Images */
+#starters {
+    background-image: url("starters.jpg");
+}
+
+    #continental {
+        background-image: url("continental.jpg");
+    }
+
+    #maincourse {
+        background-image: url("maincourse.jpg");
+    }
+
+    #desserts {
+        background-image: url("desserts.jpg");
+    }
+
+    #beverages {
+        background-image: url("beverages.jpg");
+    }
+</style>
+</head>
+
+<body>
+<script>
+let cart = {};
+let total = 0;
+
+function changeQty(item, price, change) {
+    if (!cart[item]) {
+        cart[item] = { qty: 0, price: price };
+    }
+
+    cart[item].qty += change;
+
+    if (cart[item].qty < 0) {
+        cart[item].qty = 0;
+    }
+
+    document.getElementById(item).innerText = cart[item].qty;
+
+    updateCart();
+}
+
+function updateCart() {
+    let orderList = document.getElementById("orderList");
+    orderList.innerHTML = "";
+    total = 0;
+
+    for (let item in cart) {
+        if (cart[item].qty > 0) {
+            let itemTotal = cart[item].qty * cart[item].price;
+            total += itemTotal;
+
+            orderList.innerHTML += `
+                <p>${item} x ${cart[item].qty} = ₹${itemTotal}</p>
+            `;
+        }
+    }
+
+    document.getElementById("total").innerText = total;
+}
+
+function placeOrder() {
+    if (total === 0) {
+        alert("Your cart is empty!");
+    } else {
+        alert("Order placed successfully! 🎉");
+        cart = {};
+        updateCart();
+
+        let spans = document.querySelectorAll(".controls span");
+        spans.forEach(span => span.innerText = 0);
+    }
+}
+</script>
+
+
+
+<!-- Starters Page -->
+<div class ="title"><h2 style="text-align: center;">Highs Cafe</h2></div>
+
+<section id="starters">
+    
+    <h1>Starters</h1>
+    <div class="menu-items">
+        <p>
+  <span>French Fries</span>
+  <span>₹120</span>
+  <span class="controls">
+    <button onclick="changeQty('fries',120,-1)">-</button>
+    <span id="fries">0</span>
+    <button onclick="changeQty('fries',120,1)">+</button>
+  </span>
+  </p>
+    <p><span>Garlic Bread</span>
+        <span>₹150</span>
+        <span class="controls">
+            <button onclick="changeQty('garlicBread',150,-1)">-</button>
+            <span id="garlicBread">0</span>
+            <button onclick="changeQty('garlicBread',150,1)">+</button>
+        </span>
+        </p>
+    <p><span>Veg Nuggets</span>
+        <span>₹180</span>
+        <span class="controls">
+            <button onclick="changeQty('vegNuggets',180,-1)">-</button>
+            <span id="vegNuggets">0</span>
+            <button onclick="changeQty('vegNuggets',180,1)">+</button>
+        </span>
+    </p>
+    <p><span>Fish Fingers</span>
+        <span>₹280</span>
+        <span class="controls">
+            <button onclick="changeQty('fishFingers',280,-1)">-</button>
+            <span id="fishFingers">0</span>
+            <button onclick="changeQty('fishFingers',280,1)">+</button>
+        </span>
+    </p>
+    <p><span>Fish N Chips</span>
+        <span>₹350</span>
+        <span class="controls">
+            <button onclick="changeQty('fishNChips',350,-1)">-</button>
+            <span id="fishNChips">0</span>
+            <button onclick="changeQty('fishNChips',350,1)">+</button>
+        </span>
+    </p>
+    <p><span>Chicken Pops</span>
+        <span>₹380</span>
+        <span class="controls">
+            <button onclick="changeQty('chickenPops',380,-1)">-</button>
+            <span id="chickenPops">0</span>
+            <button onclick="changeQty('chickenPops',380,1)">+</button>
+        </span>
+    </p>
+    </div>
+</section>
+
+<!-- Continental Page -->
+<section id="continental">
+    <h1>Continental</h1>
+    <div class="menu-items">
+        <p><span>Grilled Salmon</span>
+            <span>₹420</span>
+            <span class="controls">
+                <button onclick="changeQty('grilledSalmon',420,-1)">-</button>
+                <span id="grilledSalmon">0</span>
+                <button onclick="changeQty('grilledSalmon',420,1)">+</button>
+            </span>
+        </p>
+        <p><span>Lasagna</span>
+            <span>₹340</span>
+            <span class="controls">
+                <button onclick="changeQty('lasagna',340,-1)">-</button>
+                <span id="lasagna">0</span>
+                <button onclick="changeQty('lasagna',340,1)">+</button>
+            </span>
+        </p>
+        <p><span>Mashed Potatoes Stu</span>
+            <span>₹560</span>
+            <span class="controls">
+                <button onclick="changeQty('mashedPotatoes',560,-1)">-</button>
+                <span id="mashedPotatoes">0</span>
+                <button onclick="changeQty('mashedPotatoes',560,1)">+</button>
+            </span>
+        </p>
+        <p><span>Pizza</span>
+            <span>₹480</span>
+            <span class="controls">
+                <button onclick="changeQty('pizza',480,-1)">-</button>
+                <span id="pizza">0</span>
+                <button onclick="changeQty('pizza',480,1)">+</button>
+            </span>
+        </p>
+        <p><span>Burgers</span>
+            <span>₹280</span>
+            <span class="controls">
+                <button onclick="changeQty('burgers',280,-1)">-</button>
+                <span id="burgers">0</span>
+                <button onclick="changeQty('burgers',280,1)">+</button>
+            </span>
+        </p>
+    </div>
+</section>
+
+<!-- Main Course Page -->
+<section id="maincourse">
+    <h1>Main Course</h1>
+    <div class="menu-items">
+        <p><span>Paneer Butter Masala</span>
+            <span>₹280</span>
+            <span class="controls">
+                <button onclick="changeQty('paneerButterMasala',280,-1)">-</button>
+                <span id="paneerButterMasala">0</span>
+                <button onclick="changeQty('paneerButterMasala',280,1)">+</button>
+            </span>
+        </p>
+        <p><span>Grilled Chicken</span>
+            <span>₹350</span>
+            <span class="controls">
+                <button onclick="changeQty('grilledChicken',350,-1)">-</button>
+                <span id="grilledChicken">0</span>
+                <button onclick="changeQty('grilledChicken',350,1)">+</button>
+            </span>
+        </p>
+        <p><span>Fried Rice</span>
+            <span>₹160</span>
+            <span class="controls">
+                <button onclick="changeQty('friedRice',160,-1)">-</button>
+                <span id="friedRice">0</span>
+                <button onclick="changeQty('friedRice',160,1)">+</button>
+            </span>
+        </p>
+        <p><span>Naan</span>
+            <span>₹60</span>
+            <span class="controls">
+                <button onclick="changeQty('naan',60,-1)">-</button>
+                <span id="naan">0</span>
+                <button onclick="changeQty('naan',60,1)">+</button>
+            </span>
+        </p>
+        <p><span>Roti</span>
+            <span>₹30</span>
+            <span class="controls">
+                <button onclick="changeQty('roti',30,-1)">-</button>
+                <span id="roti">0</span>
+                <button onclick="changeQty('roti',30,1)">+</button>
+            </span>
+        </p>
+        <p><span>Chole Bahute</span>
+            <span>₹260</span >
+            <span class = "controls" >
+                <button onclick = "changeQty('choleBahute',260,-1)">-</button >
+                <span id = "choleBahute" > 0 </span >
+                <button onclick = "changeQty('choleBahute',260,1)">+</button >
+            </span>
+        </p>
+    </div>
+</section>
+
+<!-- Desserts Page -->
+<section id="desserts">
+    <h1>Desserts</h1>
+    <div class="menu-items">
+        <p><span>Chocolate Brownie</span>
+            <span>₹150</span>
+            <span class="controls">
+                <button onclick="changeQty('chocolateBrownie',150,-1)">-</button>
+                <span id="chocolateBrownie">0</span>
+                <button onclick="changeQty('chocolateBrownie',150,1)">+</button>
+            </span>
+        </p>
+        <p><span>Ice Cream</span>
+            <span>₹120</span>
+            <span class="controls">
+                <button onclick="changeQty('iceCream',120,-1)">-</button>
+                <span id="iceCream">0</span>
+                <button onclick="changeQty('iceCream',120,1)">+</button>
+            </span>
+        </p>
+        <p><span>Cheesecake</span>
+            <span>₹180</span>
+            <span class="controls">
+                <button onclick="changeQty('cheesecake',180,-1)">-</button>
+                <span id="cheesecake">0</span>
+                <button onclick="changeQty('cheesecake',180,1)">+</button>
+            </span>
+        </p>
+    </div>
+</section>
+
+<!-- Beverages Page -->
+<section id="beverages">
+    <h1>Beverages</h1>
+    <div class="menu-items">
+        <p><span>Cold Coffee</span>
+            <span>₹120</span>
+            <span class="controls">
+                <button onclick="changeQty('coldCoffee',120,-1)">-</button>
+                <span id="coldCoffee">0</span>
+                <button onclick="changeQty('coldCoffee',120,1)">+</button>
+            </span>
+        </p>
+        <p><span>Fresh Lime Soda</span>
+            <span>₹90</span>
+            <span class="controls">
+                <button onclick="changeQty('freshLimeSoda',90,-1)">-</button>
+                <span id="freshLimeSoda">0</span>
+                <button onclick="changeQty('freshLimeSoda',90,1)">+</button>
+            </span>
+        </p>
+        <p><span>Mocktail</span>
+            <span>₹160</span>
+            <span class="controls">
+                <button onclick="changeQty('mocktail',160,-1)">-</button>
+                <span id="mocktail">0</span>
+                <button onclick="changeQty('mocktail',160,1)">+</button>
+            </span>
+        </p>
+    </div>
+</section>
+<section id="cart" style="background:rgb(239, 171, 171);">
+    <h1>Your Order</h1>
+    <div class="menu-items">
+        <div id="orderList"></div>
+        <h2>Total: ₹<span id="total">0</span></h2>
+        <button onclick="placeOrder()">Place Order</button>
+    </div>
+</section>
+</body>
+</html>
